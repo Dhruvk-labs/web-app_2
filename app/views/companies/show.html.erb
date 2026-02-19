@@ -1,20 +1,30 @@
 <!-- Company details page -->
 
-<h1>Dunder Mifflin</h1>
+<h1><%= @company["name"]%></h1>
 
-<h2>Scranton, PA</h2>
+<% location_parts = [@company["city"], @company["state"]].compact.reject(&:blank?) %>
+<% if location_parts.any? %>
+  <h2><%= location_parts.join(", ") %></h2>
+<% else %>
+  <h2>Location unavailable</h2>
+<% end %>
 
 <h3>Contacts</h3>
 
-<ul>
-  <li>Michael Scott</li>
-  <li>Dwight Schrute</li>
-</ul>
+<% if @contacts.any? %>
+  <ul>
+    <% for contact in @contacts %>
+      <li><%= contact["first_name"] %> <%= contact["last_name"] %></li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No contacts yet.</p>
+<% end %>
 
 <p>
-  <a href="">New Contact</a>
+  <a href="/contacts/new?company_id=<%= @company["id"] %>">New Contact</a>
 </p>
 
 <p>
-  <a href="">Back to All Companies</a>
+  <a href="/companies">Back to All Companies</a>
 </p>
